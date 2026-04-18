@@ -32,3 +32,23 @@ stages:
       hash: md5
       md5: 3427f12513e48d50184e704e6626dc64
       size: 1037043
+  evaluate:
+    cmd: python evaluate.py
+    deps:
+    - path: data/processed.csv
+      hash: md5
+      md5: 7caecd6517ce226a3b6cf73af54f928a
+      size: 24963
+    - path: evaluate.py
+      hash: md5
+      md5: 5282ff2553f07ecd62d7b4ba36b82393
+      size: 428
+    - path: model.pkl
+      hash: md5
+      md5: 3427f12513e48d50184e704e6626dc64
+      size: 1037043
+    outs:
+    - path: metrics.txt
+      hash: md5
+      md5: 8166780a759d8f8a60368be565957d80
+      size: 13

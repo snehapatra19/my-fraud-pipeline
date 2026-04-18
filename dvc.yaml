@@ -14,3 +14,12 @@ stages:
       - data/processed.csv
     outs:
       - model.pkl
+
+  evaluate:
+    cmd: python evaluate.py
+    deps:
+      - evaluate.py
+      - model.pkl
+      - data/processed.csv
+    outs:
+      - metrics.txt
