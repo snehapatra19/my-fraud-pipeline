@@ -6,3 +6,11 @@ stages:
       - data/raw.csv
     outs:
       - data/processed.csv
+
+  train_model:
+    cmd: python train_model.py
+    deps:
+      - train_model.py
+      - data/processed.csv
+    outs:
+      - model.pkl
