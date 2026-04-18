@@ -1,19 +1,20 @@
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
 import pickle
+import yaml
+from sklearn.linear_model import LogisticRegression
 
-# load data
+# load params
+params = yaml.safe_load(open("params.yaml"))
+random_state = params["model"]["random_state"]
+
 df = pd.read_csv("data/processed.csv")
 
 X = df[["amount"]]
 y = df["is_fraud"]
 
-# train model
-model = RandomForestClassifier()
+model = LogisticRegression(random_state=random_state)
 model.fit(X, y)
 
-# save model
-with open("model.pkl", "wb") as f:
-    pickle.dump(model, f)
+pickle.dump(model, open("model.pkl", "wb"))
 
 print("Model trained")

@@ -12,6 +12,8 @@ stages:
     deps:
       - train_model.py
       - data/processed.csv
+    params:
+      - model.random_state
     outs:
       - model.pkl
 
